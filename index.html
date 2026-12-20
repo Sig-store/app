@@ -348,6 +348,30 @@ $("r").addEventListener("click",e=>{const d=e.target.dataset;if(d&&"n" in d)open
 window.reqForm=function(q){if(by[q])return "";return '<div class="card"><div class="sec" style="font-weight:800">'+w("الصنف مش موجود؟ اطلبه من Smartsheet","Item not found? Order it on Smartsheet")+'</div><button class="dsp nw" data-n="'+esc(q)+'" style="width:100%;margin-top:8px">'+w("طلب جديد","New order")+'</button></div>'};
 })();
 </script>
+<script>
+// Install banner: one tap installs the app (Chrome on Android); iPhone gets the Safari steps; other browsers get "open in Chrome".
+{
+const solo=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+const en=()=>{try{return L=="en"}catch(e){return false}},w=(a,b)=>en()?b:a;
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),andr=/Android/.test(ua),inApp=/FBAN|FBAV|Instagram|WhatsApp|; wv\)|Line\//.test(ua);
+let ask=null,bar=null;
+const css="position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:99999;visibility:visible;background:#1c4b8a;color:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;font:600 15px Cairo,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25)";
+const bcss="font:800 15px Cairo,sans-serif;background:#fff;color:#1c4b8a;border:0;border-radius:10px;padding:10px 16px;min-height:44px;white-space:nowrap";
+function show(text,btn,act){if(solo)return;hide();bar=document.createElement("div");bar.id="inst";bar.dir=en()?"ltr":"rtl";bar.style.cssText=css;
+const t=document.createElement("div");t.style.flex="1";t.textContent=text;bar.appendChild(t);
+if(btn){const b=document.createElement("button");b.textContent=btn;b.style.cssText=bcss;b.onclick=act;bar.appendChild(b)}
+const x=document.createElement("button");x.textContent="✕";x.setAttribute("aria-label",w("إغلاق","Close"));x.style.cssText="background:none;border:0;color:#fff;font-size:20px;min-width:36px;min-height:44px";x.onclick=hide;bar.appendChild(x);
+document.documentElement.appendChild(bar)}
+function hide(){if(bar){bar.remove();bar=null}}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;show(w("ثبّت البرنامج على موبايلك","Install the app on your phone"),w("تثبيت التطبيق","Install app"),async()=>{ask.prompt();try{await ask.userChoice}catch(x){}ask=null;hide()})});
+addEventListener("appinstalled",hide);
+if(!solo){
+ if(ios)setTimeout(()=>{if(!ask)show(/CriOS|FxiOS|EdgiOS/.test(ua)||inApp?w("للتثبيت افتح اللينك من Safari","To install, open this link in Safari"):w("للتثبيت: دوس مشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية»","To install: tap Share ⬆️ then “Add to Home Screen”"))},1500);
+ else if(andr&&/Chrome\//.test(ua)&&!inApp&&!/SamsungBrowser|EdgA|OPR|Firefox|YaBrowser|MiuiBrowser/.test(ua))setTimeout(()=>{if(!ask)show(w("للتثبيت: دوس ⋮ فوق ثم «تثبيت التطبيق»","To install: tap ⋮ then “Install app”"))},4000);
+ else if(andr)setTimeout(()=>{if(!ask)show(w("للتثبيت افتح البرنامج في Chrome","To install, open the app in Chrome"),w("فتح في Chrome","Open in Chrome"),()=>{location.href="intent://"+location.host+location.pathname+"#Intent;scheme=https;package=com.android.chrome;end"})},4000);
+}
+}
+</script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>
